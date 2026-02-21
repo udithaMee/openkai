@@ -1,0 +1,57 @@
+{
+  "name": "openkai",
+  "version": "1.0.0",
+  "description": "Open-source personal memory system for AI agents via MCP - PostgreSQL + SQLite hybrid with goals, emotions, and temporal intelligence",
+  "type": "module",
+  "main": "src/server/index.js",
+  "author": "OpenKai Contributors",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "memory",
+    "postgresql",
+    "sqlite",
+    "ai",
+    "claude",
+    "cognitive-architecture"
+  ],
+  "engines": {
+    "bun": ">=1.2.0"
+  },
+  "scripts": {
+    "start": "bun src/server/index.js",
+    "dev": "bun --hot src/server/index.js",
+    "test": "bun test",
+    "test:unit": "bun test tests/unit/**/*.test.js",
+    "test:integration": "bun test tests/integration/**/*.test.js",
+    "test:e2e": "bun test tests/e2e/**/*.test.js",
+    "test:coverage": "bun test --coverage",
+    "docker:up": "docker-compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f docker/docker-compose.yml down",
+    "docker:logs": "docker-compose -f docker/docker-compose.yml logs -f",
+    "docker:restart": "bun run docker:down && bun run docker:up",
+    "setup": "bun scripts/setup.js",
+    "health": "bun scripts/health-check.js",
+    "backup": "bash scripts/backup.sh",
+    "restore": "bash scripts/restore.sh",
+    "cleanup": "bun scripts/cleanup.js",
+    "lint": "eslint src/ tests/",
+    "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.3",
+    "pg": "^8.11.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/openkai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/openkai/issues"
+  }
+}

@@ -1,0 +1,56 @@
+# Docker Ignore Rules for Kai Memory System V3
+
+# Node modules (will be installed in container)
+node_modules/
+npm-debug.log
+
+# Git
+.git/
+.gitignore
+
+# Environment files (use docker-compose env vars instead)
+.env
+.env.*
+
+# Documentation (not needed in container)
+docs/
+*.md
+!README.md
+
+# Tests (not needed in production container)
+tests/
+*.test.js
+*.spec.js
+coverage/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# CI/CD
+.github/
+
+# Backups (managed outside container)
+backups/
+*.backup
+*.dump
+
+# Logs (container logs managed by Docker)
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS-specific
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Legacy directories
+postgres-mcp-server/
+kai-hybrid-redis/

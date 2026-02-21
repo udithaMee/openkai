@@ -1,0 +1,140 @@
+# Kai Memory System V3 - Git Ignore Rules
+# SECURITY: This file protects sensitive data from being committed
+
+# ============================================================================
+# ENVIRONMENT & SECRETS (CRITICAL - NEVER COMMIT)
+# ============================================================================
+.env
+.env.*
+!.env.example
+*.env
+.env.local
+.env.*.local
+config/local.json
+config/secrets.json
+**/*secret*
+**/*password*
+**/*credential*
+
+# Personal utility scripts (not part of OpenKai)
+create_wsl_env.ps1
+query_wsl_kai.js
+tmp_debt/
+
+# Specific config files that may contain secrets
+config/claude-desktop.json
+!config/claude-desktop.json.example
+
+# ============================================================================
+# DEPENDENCIES (Node.js/Bun)
+# ============================================================================
+node_modules/
+
+# npm (legacy - no longer used)
+npm-debug.log*
+package-lock.json
+package-lock.json.bak
+.npm
+
+# yarn (not used)
+yarn-debug.log*
+yarn-error.log*
+.yarn-integrity
+
+# Bun (current runtime)
+# Note: bun.lock should be committed for reproducible builds
+
+# ============================================================================
+# DATABASE & BACKUPS
+# ============================================================================
+backups/
+*.sql.gz
+*.dump
+*.backup
+*.rdb
+dump.rdb
+
+# ============================================================================
+# LOGS
+# ============================================================================
+logs/
+*.log
+*.log.*
+*.log.gz
+
+# ============================================================================
+# DOCKER VOLUMES & DATA
+# ============================================================================
+docker/postgres/data/
+docker/redis/data/
+postgres_data/
+redis_data/
+
+# ============================================================================
+# IDE & EDITOR SETTINGS
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================================================
+# TESTING
+# ============================================================================
+coverage/
+.nyc_output/
+test-results/
+*.test.log
+
+# ============================================================================
+# BUILD & DISTRIBUTION
+# ============================================================================
+dist/
+build/
+*.tgz
+
+# ============================================================================
+# TEMPORARY FILES
+# ============================================================================
+tmp/
+temp/
+*.tmp
+*.temp
+
+# ============================================================================
+# CLAUDE CODE LOCAL SETTINGS
+# ============================================================================
+.claude/
+.claude/settings.local.json
+
+# ============================================================================
+# LEGACY CODE (keep locally, don't commit)
+# ============================================================================
+legacy/
+
+# ============================================================================
+# PRIVATE KEYS & CERTIFICATES
+# ============================================================================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# ============================================================================
+# OS-SPECIFIC
+# ============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+.env

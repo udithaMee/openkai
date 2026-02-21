@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "kai-memory": {
+      "command": "node",
+      "args": [
+        "C:\\Kai\\src\\server\\index.js"
+      ],
+      "env": {
+        "LOG_LEVEL": "info",
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
